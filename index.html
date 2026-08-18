@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алексей Шевкунов — Остеопат и Фасциопат | Настраиваю тело на здоровье</title>
+  <meta name="description" content="Алексей Шевкунов — остеопат и фасциопат в Москве. Настраиваю сознание и тело на здоровье. Восстановление после кесарева сечения, родов, травм. Приём детей и взрослых.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4A7C59;
+      --primary-light: #6B9F7B;
+      --primary-dark: #3A6247;
+      --warm-bg: #FAF7F2;
+      --warm-bg-alt: #F5F0E8;
+      --warm-cream: #EDE6D8;
+      --text-dark: #2D2A26;
+      --text-medium: #5A5650;
+      --text-light: #8A847C;
+      --white: #FFFFFF;
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.08);
+      --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--warm-bg);
+      color: var(--text-dark);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.3;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-medium);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+      border-radius: 1px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      background: none;
+      border: none;
+    }
+
+    .burger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .burger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      background: linear-gradient(160deg, var(--warm-bg) 0%, var(--warm-bg-alt) 50%, var(--warm-cream) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(74,124,89,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(74,124,89,0.04) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: 540px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74,124,89,0.1);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-medium);
+      margin-bottom: 16px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .credential {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      color: var(--text-medium);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .credential svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(74,124,89,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(74,124,89,0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--text-dark);
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border: 1.5px solid rgba(0,0,0,0.1);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-photo {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-wrapper {
+      position: relative;
+      width: 420px;
+      height: 500px;
+    }
+
+    .hero-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .hero-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--warm-cream) 0%, var(--warm-bg-alt) 100%);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      gap: 12px;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .hero-photo-placeholder svg {
+      width: 64px;
+      height: 64px;
+      opacity: 0.4;
+    }
+
+    .hero-photo-placeholder span {
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    .hero-float-card {
+      position: absolute;
+      bottom: -20px;
+      left: -30px;
+      background: var(--white);
+      padding: 18px 22px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-medium);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(74,124,89,0.12), rgba(74,124,89,0.05));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .float-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+    }
+
+    .float-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .float-text span {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(74,124,89,0.08);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--warm-bg);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, rgba(74,124,89,0.12), rgba(74,124,89,0.04));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-medium);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      padding: 100px 0;
+      background: var(--warm-bg);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo-main {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .about-photo-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--warm-cream) 0%, var(--warm-bg-alt) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      gap: 12px;
+    }
+
+    .about-photo-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+    }
+
+    .about-experience-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 20px 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(74,124,89,0.35);
+      text-align: center;
+    }
+
+    .about-experience-badge .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+
+    .about-experience-badge .label {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .about-content h2 {
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content > p {
+      color: var(--text-medium);
+      margin-bottom: 32px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .highlight {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .highlight-check {
+      width: 28px;
+      height: 28px;
+      background: rgba(74,124,89,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight-check svg {
+      width: 14px;
+      height: 14px;
+      color: var(--primary);
+    }
+
+    .highlight-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .highlight-text span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* ===== GALLERY CAROUSEL ===== */
+    .gallery {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: var(--shadow-medium);
+      background: var(--warm-bg);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    .carousel-slide .slide-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-slide .slide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .carousel-slide .slide-info {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-info .slide-tag {
+      display: inline-block;
+      background: rgba(74,124,89,0.1);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .slide-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .slide-info p {
+      color: var(--text-medium);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .slide-info .slide-price {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-price .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .slide-price .duration {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .slide-price .duration svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: var(--white);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-btn svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text-dark);
+    }
+
+    .carousel-btn.prev { left: 16px; }
+    .carousel-btn.next { right: 16px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warm-cream);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .carousel-dot.active {
+      background: var(--primary);
+      width: 28px;
+      border-radius: 5px;
+    }
+
+    /* ===== CS SPECIALIZATION ===== */
+    .cs-section {
+      padding: 100px 0;
+      background: var(--warm-bg);
+    }
+
+    .cs-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .cs-content h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .cs-content > p {
+      color: var(--text-medium);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .cs-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .cs-feature {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .cs-feature-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(74,124,89,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cs-feature-icon svg {
+      width: 12px;
+      height: 12px;
+      color: var(--primary);
+    }
+
+    .cs-feature span {
+      font-size: 0.92rem;
+      color: var(--text-medium);
+      line-height: 1.5;
+    }
+
+    .cs-video-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .cs-video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .cs-inner { grid-template-columns: 1fr; }
+      .cs-video-wrapper { margin-top: 32px; }
+      .carousel-slide { grid-template-columns: 1fr; min-height: auto; }
+      .carousel-slide .slide-photo { height: 320px; }
+      .carousel-slide .slide-info { padding: 28px 24px; }
+      .slide-info h3 { font-size: 1.3rem; }
+      .carousel-btn { width: 40px; height: 40px; }
+    }
+
+    /* ===== BOOKING ===== */
+    .booking {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .booking-inner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 28px;
+      padding: 64px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-inner::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .booking-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+
+    .booking h2 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--primary-dark);
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .booking-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ===== CONTACTS ===== */
+    .contacts {
+      padding: 100px 0;
+      background: var(--warm-bg);
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .contacts-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(74,124,89,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    .contact-detail strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .contact-detail a,
+    .contact-detail span {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .contact-detail a:hover {
+      color: var(--primary);
+    }
+
+    .contact-note {
+      background: rgba(74,124,89,0.06);
+      border-left: 3px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--text-medium);
+    }
+
+    .contacts-social h3 {
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .social-link:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .social-icon.telegram {
+      background: rgba(0, 136, 204, 0.1);
+      color: #0088CC;
+    }
+
+    .social-icon.vk {
+      background: rgba(0, 119, 255, 0.1);
+      color: #0077FF;
+    }
+
+    .social-icon.instagram {
+      background: linear-gradient(135deg, rgba(131, 58, 180, 0.1), rgba(253, 29, 29, 0.1), rgba(252, 176, 69, 0.1));
+      color: #E1306C;
+    }
+
+    .social-text strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 1px;
+    }
+
+    .social-text span {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ===== MAP ===== */
+    .map-section {
+      background: var(--white);
+      padding: 0 0 100px;
+    }
+
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      height: 400px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(250, 247, 242, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+
+    .mobile-menu.active {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 14px 0;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu .btn-primary {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 2.6rem; }
+      .hero-photo-wrapper { width: 340px; height: 400px; }
+      .about-inner { gap: 48px; }
+      .section-header h2 { font-size: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-text { max-width: 100%; }
+
+      .hero h1 { font-size: 2.2rem; }
+
+      .hero-credentials { justify-content: center; }
+
+      .hero-buttons { justify-content: center; }
+
+      .hero-photo { order: -1; }
+
+      .hero-photo-wrapper {
+        width: 280px;
+        height: 340px;
+      }
+
+      .hero-float-card {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -10px;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-8px); }
+      }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .about-inner { grid-template-columns: 1fr; }
+
+      .about-experience-badge {
+        bottom: auto;
+        top: 16px;
+        right: 16px;
+      }
+
+      .booking-inner { padding: 48px 24px; }
+      .booking h2 { font-size: 1.8rem; }
+
+      .contacts-grid { grid-template-columns: 1fr; }
+
+      .section-header h2 { font-size: 1.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .hero-photo-wrapper { width: 240px; height: 290px; }
+      .hero-float-card { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          А. Шевкунов
+        </a>
+        <ul class="nav-links">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#cs-recovery">После КС</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="#booking" class="nav-cta">Записаться</a></li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Услуги</a>
+    <a href="#about">Обо мне</a>
+    <a href="#cs-recovery">После КС</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#booking" class="btn-primary">Записаться на сеанс</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text fade-up">
+          <div class="hero-badge">Приём в Москве</div>
+          <h1>Алексей <span>Шевкунов</span></h1>
+          <p class="hero-subtitle">Настраиваю сознание и тело на здоровье. Остеопат, фасциопат и специалист по восстановительному воздействию. Помогаю детям и взрослым обрести здоровье через мягкие и точные методы работы с телом.</p>
+          <div class="hero-credentials">
+            <div class="credential">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Кандидат биологических наук
+            </div>
+            <div class="credential">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              18+ лет опыта
+            </div>
+            <div class="credential">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              Патентованный метод
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <a href="#booking" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Записаться на сеанс
+            </a>
+            <a href="#about" class="btn-secondary">Узнать больше</a>
+          </div>
+        </div>
+        <div class="hero-photo fade-up">
+          <div class="hero-photo-wrapper">
+            <img src="photos/doctor+cabinet.jpg" alt="Алексей Шевкунов — остеопат в кабинете" style="width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-medium);">
+            <div class="hero-float-card">
+              <div class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="float-text">
+                <strong>Авторский метод</strong>
+                <span>Запатентованная фасциопатия</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Направления</span>
+        <h2>Услуги</h2>
+        <p>Комплексное воздействие на тело с помощью проверенных методик</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 01-6 6M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Остеопатия</h3>
+          <p>Мягкое ручное воздействие на кости, мышцы и внутренние органы для восстановления естественных механизмов самоисцеления организма. Эффективна для детей и взрослых.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12"/><path d="M12 6v12M6 12h12"/></svg>
+          </div>
+          <h3>Фасциопатия</h3>
+          <p>Авторский запатентованный метод восстановления фасциальной системы. Целенаправленная работа с соединительной тканью для снятия хронических зажимов и болей.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <h3>Массаж поющими чашами</h3>
+          <p>Вибро-акустическое воздействие звуковыми волнами через поющие чаши. Глубокое расслабление, снятие стресса и восстановление энергетического баланса.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>Диен-Чан</h3>
+          <p>Лицевая рефлексотерапия — уникальная техника воздействия на биологически активные точки лица для восстановления здоровья всего организма.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-photo fade-up">
+          <div class="about-photo-main">
+            <img src="photos/doctor.jpg" alt="Алексей Шевкунов — остеопат" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="about-experience-badge">
+            <span class="number">18+</span>
+            <span class="label">лет опыта</span>
+          </div>
+        </div>
+        <div class="about-content fade-up">
+          <h2>Обо мне</h2>
+          <p>Я — Алексей Шевкунов, кандидат биологических наук по направлению «спортивная и восстановительная медицина». Более 18 лет посвятил помощи людям — детям и взрослым — в восстановлении здоровья и устранении болевых синдромов.</p>
+          <div class="about-highlights">
+            <div class="highlight">
+              <div class="highlight-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="highlight-text">
+                <strong>Кандидат биологических наук</strong>
+                <span>Спортивная и восстановительная медицина</span>
+              </div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="highlight-text">
+                <strong>Автор запатентованного метода фасциопатии</strong>
+                <span>Уникальная авторская методика работы с фасциями</span>
+              </div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="highlight-text">
+                <strong>Работа с детьми и взрослыми</strong>
+                <span>Индивидуальный подход для каждого возраста</span>
+              </div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="highlight-text">
+                <strong>Школа-студия фасциопатии</strong>
+                <span>Обучаю специалистов авторскому методу</span>
+              </div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Записаться на сеанс
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Атмосфера</span>
+        <h2>Мои приёмы</h2>
+        <p>Настраиваю сознание и тело на здоровье</p>
+      </div>
+      <div class="carousel fade-up" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-women1.jpg" alt="Женское здоровье — восстановление после родов">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Женское здоровье</span>
+              <h3>Восстановление после родов</h3>
+              <p>Комплексная остеопатическая процедура восстановления организма женщины после родов. «Закрытие таза», мобилизация органов малого таза, восстановление тонуса брюшной стенки и работа с послеоперационными рубцами.</p>
+              <div class="slide-price">
+                <span class="price">15 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1.5 часа
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-women2.jpg" alt="Восстановление после кесарева сечения">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Главная специализация</span>
+              <h3>Восстановление после кесарева сечения</h3>
+              <p>Шов после операции кесарева сечения оказывает огромное влияние на здоровье женщины. Авторская методика работы с послеоперационными спайками, восстановление подвижности органов и нормализация дыхательных паттернов.</p>
+              <div class="slide-price">
+                <span class="price">18 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1.5 часа
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-men1.jpg" alt="Восстановление после травм и операций">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Реабилитация</span>
+              <h3>Восстановление после травм и операций</h3>
+              <p>Комплексная работа с телом после хирургических вмешательств и травм. Снятие хронических зажимов, восстановление подвижности суставов и нормализация работы опорно-двигательного аппарата.</p>
+              <div class="slide-price">
+                <span class="price">10 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1 час
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-child1.jpg" alt="Коррекция осанки и плоскостопия">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Суставы</span>
+              <h3>Коррекция осанки и плоскостопия в любом возрасте</h3>
+              <p>Авторская методика с тактильной диагностикой — пять функциональных тестов стопы. Без поверхностного «взглянул и поставил диагноз». Безопасно для детей и взрослых.</p>
+              <div class="slide-price">
+                <span class="price">10 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1 час
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-women3.jpg" alt="Глобальная коррекция тела методом фасциопатии">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Авторский метод</span>
+              <h3>Глобальная коррекция тела методом фасциопатии</h3>
+              <p>Разработанный мною метод фасциопатии не делит человека на части, а рассматривает его как единую фасциальную сеть. Работа с причиной, а не с симптомом — поэтому эффект держится надолго.</p>
+              <div class="slide-price">
+                <span class="price">25 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  2.5 часа
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-child2.jpg" alt="Детский остеопатический сеанс">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Для детей</span>
+              <h3>Детский сеанс</h3>
+              <p>Мягкая и безопасная работа с грудными детьми и детьми постарше. Коррекция родовых травм, нарушений сна, пищеварения. Методика изначально создавалась как абсолютно безопасная для самых уязвимых.</p>
+              <div class="slide-price">
+                <span class="price">10 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1 час
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-photo">
+              <img src="photos/priem-women4.jpg" alt="Подготовка к родам">
+            </div>
+            <div class="slide-info">
+              <span class="slide-tag">Беременность</span>
+              <h3>Подготовка к родам</h3>
+              <p>Остеопатическое сопровождение на всех сроках беременности. Мягкая подготовка тела к родам, снятие напряжения в тазовой области, нормализация положения плода и профилактика осложнений.</p>
+              <div class="slide-price">
+                <span class="price">15 000 ₽</span>
+                <span class="duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  1.5 часа
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="Назад">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="Вперёд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CS SPECIALIZATION -->
+  <section class="cs-section" id="cs-recovery">
+    <div class="container">
+      <div class="cs-inner">
+        <div class="cs-content fade-up">
+          <span class="section-tag">Главная специализация</span>
+          <h2>Восстановление после кесарева сечения</h2>
+          <p>После операции кесарева сечения важно не только заживление шва, но и восстановление глубоких тканей, фасциальной системы и правильной работы органов. Я разработал авторскую методику, которая помогает женщинам вернуть здоровье и комфорт.</p>
+          <div class="cs-features">
+            <div class="cs-feature">
+              <div class="cs-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span>Работа с послеоперационными спаечными процессами</span>
+            </div>
+            <div class="cs-feature">
+              <div class="cs-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span>Восстановление подвижности органов малого таза</span>
+            </div>
+            <div class="cs-feature">
+              <div class="cs-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span>Нормализация дыхательных и мышечных паттернов</span>
+            </div>
+            <div class="cs-feature">
+              <div class="cs-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span>Снятие эмоционального и физического напряжения</span>
+            </div>
+          </div>
+          <a href="#booking" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Записаться на консультацию
+          </a>
+        </div>
+        <div class="cs-video-wrapper fade-up">
+          <iframe src="https://www.youtube.com/embed/fk4JzWExwzg" title="Восстановление после кесарева сечения — Алексей Шевкунов" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="booking-inner fade-up">
+        <h2>Запишитесь на сеанс</h2>
+        <p>Выберите удобное время и услугу. Запись проходит через DIKIDI — быстро и просто.</p>
+        <!-- ===== DIKIDI WIDGET BUTTON ===== -->
+        <!-- Вставьте сюда вашу ссылку из DIKIDI (Настройки → Онлайн-запись → Виджет на сайт → Сформировать код → скопируйте ссылку) -->
+        <a href="https://dikidi.net/#widget=215684" class="booking-btn" id="dikidiBtn" title="Онлайн-запись через DIKIDI" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Записаться онлайн
+        </a>
+        <!-- ===== /DIKIDI WIDGET BUTTON ===== -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Связаться</span>
+        <h2>Контакты</h2>
+        <p>Буду рад видеть вас в моём кабинете. Для связи — пишите в Telegram</p>
+      </div>
+      <div class="contacts-grid">
+        <div class="contacts-info fade-up">
+          <h3>Школа-студия фасциопатии</h3>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-detail">
+              <strong>Адрес</strong>
+              <span>Москва, м. Свиблово<br>ул. Ивовая, д. 1, к. 1, оф. 101/1</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <strong>Телефон</strong>
+              <a href="tel:+79263382424">+7 926 338 24-24</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <strong>Telegram</strong>
+              <a href="https://t.me/veselyi_osteopat" target="_blank" rel="noopener">@veselyi_osteopat</a>
+            </div>
+          </div>
+          <div class="contact-note">
+            Для записи и консультаций предпочтительно писать в Telegram.
+          </div>
+        </div>
+        <div class="contacts-social fade-up">
+          <h3>Социальные сети</h3>
+          <div class="social-links">
+            <a href="https://t.me/veselyi_osteopat" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.484-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>Telegram — Личный профиль</strong>
+                <span>@veselyi_osteopat</span>
+              </div>
+            </a>
+            <a href="https://t.me/fasciopatiaschool" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.484-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>Telegram — Канал «Фасциопатия»</strong>
+                <span>fasciopatiaschool</span>
+              </div>
+            </a>
+            <a href="https://vk.ru/veselyi_osteopat" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon vk">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>VK — Личная страница</strong>
+                <span>veselyi_osteopat</span>
+              </div>
+            </a>
+            <a href="https://vk.ru/fasciopatia" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon vk">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>VK — Сообщество «Фасциопатия»</strong>
+                <span>fasciopatia</span>
+              </div>
+            </a>
+            <a href="https://vk.ru/alexey_shevkunov" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon vk">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>VK — Алексей Шевкунов</strong>
+                <span>alexey_shevkunov</span>
+              </div>
+            </a>
+            <a href="https://instagram.com/veselyi_osteopat" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </div>
+              <div class="social-text">
+                <strong>Instagram</strong>
+                <span>@veselyi_osteopat</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-container fade-up">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.652889%2C55.857237&z=17&pt=37.652889%2C55.857237%2Cpm2rdm&text=Москва%2C%20%D1%83%D0%BB.%20%D0%98%D0%B2%D0%BE%D0%B2%D0%B0%D1%8F%2C%201%2C%20%D0%BA%D0%BE%D1%80%D0%BF%201%2C%20%D0%BE%D1%84%D0%B8%D1%81%20101%2F1" allowfullscreen="" loading="lazy" title="Расположение кабинета — Яндекс Карты"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Алексей Шевкунов — Школа-студия фасциопатии. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script type="text/javascript" src="https://dikidi.app/assets/js/widget_record/widget2.min.js?v=1773811740"></script>
+  <script>
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Header shadow on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Carousel
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    let current = 0;
+    let autoplayInterval;
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => { goTo(current - 1); resetAutoplay(); });
+    nextBtn.addEventListener('click', () => { goTo(current + 1); resetAutoplay(); });
+
+    function startAutoplay() {
+      autoplayInterval = setInterval(() => goTo(current + 1), 5000);
+    }
+    function resetAutoplay() {
+      clearInterval(autoplayInterval);
+      startAutoplay();
+    }
+
+    buildDots();
+    startAutoplay();
+  </script>
+</body>
+</html>
