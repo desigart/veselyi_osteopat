@@ -419,6 +419,15 @@
       gap: 14px;
       animation: float 4s ease-in-out infinite;
       border: 1px solid rgba(46,109,164,0.1);
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero-float-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 16px 40px rgba(46,109,164,0.2);
+      border-color: var(--primary-light);
     }
 
     @keyframes float {
@@ -429,11 +438,17 @@
     .float-icon {
       width: 48px;
       height: 48px;
-      background: var(--primary-gradient-soft);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+    }
+
+    .float-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .float-icon svg {
@@ -1329,10 +1344,8 @@
   <header id="header">
     <div class="container">
       <nav>
-        <a href="#" class="logo">
-          <span class="logo-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
-          </span>
+        <a href="https://fasciopatia.ru" target="_blank" rel="noopener" class="logo">
+          <img src="photos/shevkunov-logo.png" alt="Алексей Шевкунов" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
           А. Шевкунов
         </a>
         <ul class="nav-links">
@@ -1390,15 +1403,15 @@
         <div class="hero-photo fade-up">
           <div class="hero-photo-wrapper">
             <img src="photos/doctor+cabinet.jpg" alt="Алексей Шевкунов — остеопат в кабинете" style="width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-medium);">
-            <div class="hero-float-card">
+            <a href="https://fasciopatia.ru" target="_blank" rel="noopener" class="hero-float-card" style="text-decoration: none; color: inherit;">
               <div class="float-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/><circle cx="12" cy="12" r="3"/></svg>
+                <img src="photos/fasciopatia-logo.png" alt="Школа Фасциопатии" style="width: 48px; height: 48px; object-fit: contain;">
               </div>
               <div class="float-text">
-                <strong>Авторский метод</strong>
-                <span>Запатентованная фасциопатия</span>
+                <strong>Автор научного оздоровительного метода</strong>
+                <span>Основатель школы Фасциопатии</span>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
